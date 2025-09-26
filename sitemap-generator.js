@@ -17,12 +17,15 @@ class SitemapGenerator {
 
                 if (entry.isDirectory()) {
                     const children = await this.scanCaptureDirectory(fullPath);
+                    const counts = this.calculateCounts(children);
                     items.push({
                         name: entry.name,
                         type: 'directory',
                         path: fullPath,
                         children: children,
-                        childCount: children.length
+                        childCount: children.length,
+                        directoryCount: counts.directories,
+                        pageCount: counts.pages
                     });
                 } else if (entry.isFile() && entry.name.endsWith('.png')) {
                     const name = entry.name.replace('.png', '');
@@ -31,7 +34,9 @@ class SitemapGenerator {
                         type: 'file',
                         path: fullPath,
                         children: [],
-                        childCount: 0
+                        childCount: 0,
+                        directoryCount: 0,
+                        pageCount: 0
                     });
                 }
             }
@@ -46,15 +51,40 @@ class SitemapGenerator {
         });
     }
 
+    calculateCounts(items) {
+        let directories = 0;
+        let pages = 0;
+
+        for (const item of items) {
+            if (item.type === 'directory') {
+                directories++;
+                const subCounts = this.calculateCounts(item.children);
+                directories += subCounts.directories;
+                pages += subCounts.pages;
+            } else if (item.type === 'file') {
+                pages++;
+            }
+        }
+
+        return { directories, pages };
+    }
+
+    formatCountText(directoryCount, pageCount) {
+        const parts = [];
+        if (directoryCount > 0) parts.push(`d${directoryCount}`);
+        if (pageCount > 0) parts.push(`p${pageCount}`);
+        return parts.length > 0 ? `（${parts.join('、')}）` : '';
+    }
+
     generateHtmlItem(item, level = 0, basePath = '') {
         const indent = '  '.repeat(level);
 
         if (item.type === 'directory') {
-            const childCountText = item.childCount > 0 ? ` (${item.childCount})` : '';
+            const countText = this.formatCountText(item.directoryCount, item.pageCount);
             let html = `${indent}<li>\n`;
-            html += `${indent}  <div class="sitemap-item directory">\n`;
-            html += `${indent}    <span class="toggle" onclick="toggleAccordion(this)">▶</span>\n`;
-            html += `${indent}    <span class="name">${item.name}${childCountText}</span>\n`;
+            html += `${indent}  <div class="sitemap-item directory" onclick="toggleAccordion(this)">\n`;
+            html += `${indent}    <span class="toggle">▶</span>\n`;
+            html += `${indent}    <span class="name">${item.name}${countText}</span>\n`;
             html += `${indent}  </div>\n`;
 
             if (item.children.length > 0) {
@@ -206,7 +236,7 @@ class SitemapGenerator {
 </head>
 <body>
     <div class="container">
-        <h1>サイトマップ - ${domainName}</h1>
+        <div>サイトマップ - ${domainName}</div>
 
         <button class="expand-all-btn" onclick="toggleAllAccordions()">全て展開/折りたたみ</button>
 
@@ -225,12 +255,13 @@ ${siteStructure.map(item => this.generateHtmlItem(item, 0, '')).join('')}       
         function toggleAccordion(element) {
             const parent = element.closest('li');
             const children = parent.querySelector('.children');
+            const toggle = element.querySelector('.toggle');
 
-            if (children) {
+            if (children && toggle) {
                 const isVisible = children.style.display !== 'none';
                 children.style.display = isVisible ? 'none' : 'block';
-                element.textContent = isVisible ? '▶' : '▼';
-                element.classList.toggle('expanded', !isVisible);
+                toggle.textContent = isVisible ? '▶' : '▼';
+                toggle.classList.toggle('expanded', !isVisible);
             }
         }
 

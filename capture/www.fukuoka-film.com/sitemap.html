@@ -130,15 +130,15 @@
 </head>
 <body>
     <div class="container">
-        <h1>サイトマップ - www.fukuoka-film.com</h1>
+        <div>サイトマップ - www.fukuoka-film.com</div>
 
         <button class="expand-all-btn" onclick="toggleAllAccordions()">全て展開/折りたたみ</button>
 
         <ul class="sitemap">
 <li>
-  <div class="sitemap-item directory">
-    <span class="toggle" onclick="toggleAccordion(this)">▶</span>
-    <span class="name">creator (4)</span>
+  <div class="sitemap-item directory" onclick="toggleAccordion(this)">
+    <span class="toggle">▶</span>
+    <span class="name">creator（p4）</span>
   </div>
   <ul class="children" style="display: none;">
     <li>
@@ -164,9 +164,9 @@
   </ul>
 </li>
 <li>
-  <div class="sitemap-item directory">
-    <span class="toggle" onclick="toggleAccordion(this)">▶</span>
-    <span class="name">extra (1)</span>
+  <div class="sitemap-item directory" onclick="toggleAccordion(this)">
+    <span class="toggle">▶</span>
+    <span class="name">extra（p1）</span>
   </div>
   <ul class="children" style="display: none;">
     <li>
@@ -177,9 +177,9 @@
   </ul>
 </li>
 <li>
-  <div class="sitemap-item directory">
-    <span class="toggle" onclick="toggleAccordion(this)">▶</span>
-    <span class="name">film (5)</span>
+  <div class="sitemap-item directory" onclick="toggleAccordion(this)">
+    <span class="toggle">▶</span>
+    <span class="name">film（p5）</span>
   </div>
   <ul class="children" style="display: none;">
     <li>
@@ -210,9 +210,9 @@
   </ul>
 </li>
 <li>
-  <div class="sitemap-item directory">
-    <span class="toggle" onclick="toggleAccordion(this)">▶</span>
-    <span class="name">help (2)</span>
+  <div class="sitemap-item directory" onclick="toggleAccordion(this)">
+    <span class="toggle">▶</span>
+    <span class="name">help（p2）</span>
   </div>
   <ul class="children" style="display: none;">
     <li>
@@ -228,15 +228,15 @@
   </ul>
 </li>
 <li>
-  <div class="sitemap-item directory">
-    <span class="toggle" onclick="toggleAccordion(this)">▶</span>
-    <span class="name">locate (9)</span>
+  <div class="sitemap-item directory" onclick="toggleAccordion(this)">
+    <span class="toggle">▶</span>
+    <span class="name">locate（d1、p193）</span>
   </div>
   <ul class="children" style="display: none;">
     <li>
-      <div class="sitemap-item directory">
-        <span class="toggle" onclick="toggleAccordion(this)">▶</span>
-        <span class="name">locate (185)</span>
+      <div class="sitemap-item directory" onclick="toggleAccordion(this)">
+        <span class="toggle">▶</span>
+        <span class="name">locate（p185）</span>
       </div>
       <ul class="children" style="display: none;">
         <li>
@@ -1209,9 +1209,9 @@
   </ul>
 </li>
 <li>
-  <div class="sitemap-item directory">
-    <span class="toggle" onclick="toggleAccordion(this)">▶</span>
-    <span class="name">news (4)</span>
+  <div class="sitemap-item directory" onclick="toggleAccordion(this)">
+    <span class="toggle">▶</span>
+    <span class="name">news（p4）</span>
   </div>
   <ul class="children" style="display: none;">
     <li>
@@ -1237,9 +1237,9 @@
   </ul>
 </li>
 <li>
-  <div class="sitemap-item directory">
-    <span class="toggle" onclick="toggleAccordion(this)">▶</span>
-    <span class="name">support (2)</span>
+  <div class="sitemap-item directory" onclick="toggleAccordion(this)">
+    <span class="toggle">▶</span>
+    <span class="name">support（p2）</span>
   </div>
   <ul class="children" style="display: none;">
     <li>
@@ -1255,9 +1255,9 @@
   </ul>
 </li>
 <li>
-  <div class="sitemap-item directory">
-    <span class="toggle" onclick="toggleAccordion(this)">▶</span>
-    <span class="name">supporter (2)</span>
+  <div class="sitemap-item directory" onclick="toggleAccordion(this)">
+    <span class="toggle">▶</span>
+    <span class="name">supporter（p2）</span>
   </div>
   <ul class="children" style="display: none;">
     <li>
@@ -1316,7 +1316,7 @@
 
         <div class="stats">
             <h3>統計情報</h3>
-            <p>生成日時: 2025/9/26 16:54:56</p>
+            <p>生成日時: 2025/9/26 17:05:04</p>
             <p>総ページ数: 221ページ</p>
             <p>総ディレクトリ数: 9ディレクトリ</p>
         </div>
@@ -1326,12 +1326,13 @@
         function toggleAccordion(element) {
             const parent = element.closest('li');
             const children = parent.querySelector('.children');
+            const toggle = element.querySelector('.toggle');
 
-            if (children) {
+            if (children && toggle) {
                 const isVisible = children.style.display !== 'none';
                 children.style.display = isVisible ? 'none' : 'block';
-                element.textContent = isVisible ? '▶' : '▼';
-                element.classList.toggle('expanded', !isVisible);
+                toggle.textContent = isVisible ? '▶' : '▼';
+                toggle.classList.toggle('expanded', !isVisible);
             }
         }
 

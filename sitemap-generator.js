@@ -1,0 +1,327 @@
+const fs = require('fs').promises;
+const path = require('path');
+
+class SitemapGenerator {
+    constructor(captureDir) {
+        this.captureDir = captureDir;
+    }
+
+    async scanCaptureDirectory(dirPath) {
+        const items = [];
+
+        try {
+            const entries = await fs.readdir(dirPath, { withFileTypes: true });
+
+            for (const entry of entries) {
+                const fullPath = path.join(dirPath, entry.name);
+
+                if (entry.isDirectory()) {
+                    const children = await this.scanCaptureDirectory(fullPath);
+                    items.push({
+                        name: entry.name,
+                        type: 'directory',
+                        path: fullPath,
+                        children: children,
+                        childCount: children.length
+                    });
+                } else if (entry.isFile() && entry.name.endsWith('.png')) {
+                    const name = entry.name.replace('.png', '');
+                    items.push({
+                        name: name,
+                        type: 'file',
+                        path: fullPath,
+                        children: [],
+                        childCount: 0
+                    });
+                }
+            }
+        } catch (error) {
+            console.error(`ディレクトリスキャンエラー: ${dirPath}`, error.message);
+        }
+
+        return items.sort((a, b) => {
+            if (a.type === 'directory' && b.type === 'file') return -1;
+            if (a.type === 'file' && b.type === 'directory') return 1;
+            return a.name.localeCompare(b.name);
+        });
+    }
+
+    generateHtmlItem(item, level = 0) {
+        const indent = '  '.repeat(level);
+
+        if (item.type === 'directory') {
+            const childCountText = item.childCount > 0 ? ` (${item.childCount})` : '';
+            let html = `${indent}<li>\n`;
+            html += `${indent}  <div class="sitemap-item directory">\n`;
+            html += `${indent}    <span class="toggle" onclick="toggleAccordion(this)">▶</span>\n`;
+            html += `${indent}    <span class="name">${item.name}${childCountText}</span>\n`;
+            html += `${indent}  </div>\n`;
+
+            if (item.children.length > 0) {
+                html += `${indent}  <ul class="children" style="display: none;">\n`;
+                for (const child of item.children) {
+                    html += this.generateHtmlItem(child, level + 2);
+                }
+                html += `${indent}  </ul>\n`;
+            }
+            html += `${indent}</li>\n`;
+            return html;
+        } else {
+            return `${indent}<li>\n${indent}  <div class="sitemap-item file">\n${indent}    <span class="name">${item.name}</span>\n${indent}  </div>\n${indent}</li>\n`;
+        }
+    }
+
+    generateSitemapHtml(siteStructure, domainName) {
+        const html = `<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>サイトマップ - ${domainName}</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f5f5f5;
+            padding: 20px;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            padding: 30px;
+        }
+
+        h1 {
+            color: #333;
+            margin-bottom: 30px;
+            border-bottom: 3px solid #007bff;
+            padding-bottom: 10px;
+        }
+
+        .sitemap {
+            margin: 0;
+            padding: 0;
+            list-style: none;
+        }
+
+        .sitemap ul {
+            margin: 0;
+            padding: 0;
+            list-style: none;
+            margin-left: 20px;
+        }
+
+        .sitemap-item {
+            display: flex;
+            align-items: center;
+            padding: 8px 12px;
+            margin: 2px 0;
+            border-radius: 4px;
+            transition: background-color 0.2s ease;
+        }
+
+        .sitemap-item:hover {
+            background-color: #f8f9fa;
+        }
+
+        .sitemap-item.directory {
+            font-weight: bold;
+            color: #007bff;
+        }
+
+        .sitemap-item.file {
+            color: #495057;
+            margin-left: 20px;
+        }
+
+        .toggle {
+            cursor: pointer;
+            margin-right: 8px;
+            font-family: monospace;
+            font-size: 14px;
+            user-select: none;
+            width: 16px;
+            text-align: center;
+            transition: transform 0.2s ease;
+        }
+
+        .toggle.expanded {
+            transform: rotate(90deg);
+        }
+
+        .name {
+            flex: 1;
+        }
+
+        .children {
+            margin-top: 5px;
+        }
+
+        .stats {
+            margin-top: 30px;
+            padding: 20px;
+            background-color: #e9ecef;
+            border-radius: 6px;
+            color: #6c757d;
+        }
+
+        .stats h3 {
+            margin-bottom: 10px;
+            color: #495057;
+        }
+
+        .expand-all-btn {
+            background: #007bff;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 4px;
+            cursor: pointer;
+            margin-bottom: 20px;
+            font-size: 14px;
+        }
+
+        .expand-all-btn:hover {
+            background: #0056b3;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>サイトマップ - ${domainName}</h1>
+
+        <button class="expand-all-btn" onclick="toggleAllAccordions()">全て展開/折りたたみ</button>
+
+        <ul class="sitemap">
+${siteStructure.map(item => this.generateHtmlItem(item)).join('')}        </ul>
+
+        <div class="stats">
+            <h3>統計情報</h3>
+            <p>生成日時: ${new Date().toLocaleString('ja-JP')}</p>
+            <p>総ページ数: ${this.countTotalPages(siteStructure)}ページ</p>
+            <p>総ディレクトリ数: ${this.countTotalDirectories(siteStructure)}ディレクトリ</p>
+        </div>
+    </div>
+
+    <script>
+        function toggleAccordion(element) {
+            const parent = element.closest('li');
+            const children = parent.querySelector('.children');
+
+            if (children) {
+                const isVisible = children.style.display !== 'none';
+                children.style.display = isVisible ? 'none' : 'block';
+                element.textContent = isVisible ? '▶' : '▼';
+                element.classList.toggle('expanded', !isVisible);
+            }
+        }
+
+        let allExpanded = false;
+
+        function toggleAllAccordions() {
+            const toggles = document.querySelectorAll('.toggle');
+            const children = document.querySelectorAll('.children');
+
+            allExpanded = !allExpanded;
+
+            toggles.forEach(toggle => {
+                toggle.textContent = allExpanded ? '▼' : '▶';
+                toggle.classList.toggle('expanded', allExpanded);
+            });
+
+            children.forEach(child => {
+                child.style.display = allExpanded ? 'block' : 'none';
+            });
+        }
+    </script>
+</body>
+</html>`;
+
+        return html;
+    }
+
+    countTotalPages(items) {
+        let count = 0;
+        for (const item of items) {
+            if (item.type === 'file') {
+                count++;
+            } else if (item.children) {
+                count += this.countTotalPages(item.children);
+            }
+        }
+        return count;
+    }
+
+    countTotalDirectories(items) {
+        let count = 0;
+        for (const item of items) {
+            if (item.type === 'directory') {
+                count++;
+                if (item.children) {
+                    count += this.countTotalDirectories(item.children);
+                }
+            }
+        }
+        return count;
+    }
+
+    async generateSitemap(domainName) {
+        const domainPath = path.join(this.captureDir, domainName);
+
+        try {
+            await fs.access(domainPath);
+        } catch (error) {
+            throw new Error(`ドメインディレクトリが見つかりません: ${domainPath}`);
+        }
+
+        console.log(`サイトマップ生成開始: ${domainName}`);
+
+        const siteStructure = await this.scanCaptureDirectory(domainPath);
+        const htmlContent = this.generateSitemapHtml(siteStructure, domainName);
+
+        const outputPath = path.join(domainPath, 'sitemap.html');
+        await fs.writeFile(outputPath, htmlContent, 'utf8');
+
+        console.log(`サイトマップ生成完了: ${outputPath}`);
+        return outputPath;
+    }
+}
+
+async function main() {
+    const args = process.argv.slice(2);
+
+    if (args.length === 0) {
+        console.error('使用方法: node sitemap-generator.js <ドメイン名>');
+        console.error('例: node sitemap-generator.js www.example.com');
+        process.exit(1);
+    }
+
+    const domainName = args[0];
+    const captureDir = path.join(process.cwd(), 'capture');
+
+    const generator = new SitemapGenerator(captureDir);
+
+    try {
+        const outputPath = await generator.generateSitemap(domainName);
+        console.log(`\nサイトマップが生成されました: ${outputPath}`);
+    } catch (error) {
+        console.error('エラーが発生しました:', error.message);
+        process.exit(1);
+    }
+}
+
+if (require.main === module) {
+    main();
+}
+
+module.exports = SitemapGenerator;

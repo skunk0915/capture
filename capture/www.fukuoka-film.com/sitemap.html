@@ -1,0 +1,1351 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>サイトマップ - www.fukuoka-film.com</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f5f5f5;
+            padding: 20px;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            padding: 30px;
+        }
+
+        h1 {
+            color: #333;
+            margin-bottom: 30px;
+            border-bottom: 3px solid #007bff;
+            padding-bottom: 10px;
+        }
+
+        .sitemap {
+            margin: 0;
+            padding: 0;
+            list-style: none;
+        }
+
+        .sitemap ul {
+            margin: 0;
+            padding: 0;
+            list-style: none;
+            margin-left: 20px;
+        }
+
+        .sitemap-item {
+            display: flex;
+            align-items: center;
+            padding: 8px 12px;
+            margin: 2px 0;
+            border-radius: 4px;
+            transition: background-color 0.2s ease;
+        }
+
+        .sitemap-item:hover {
+            background-color: #f8f9fa;
+        }
+
+        .sitemap-item.directory {
+            font-weight: bold;
+            color: #007bff;
+        }
+
+        .sitemap-item.file {
+            color: #495057;
+            margin-left: 20px;
+        }
+
+        .toggle {
+            cursor: pointer;
+            margin-right: 8px;
+            font-family: monospace;
+            font-size: 14px;
+            user-select: none;
+            width: 16px;
+            text-align: center;
+            transition: transform 0.2s ease;
+        }
+
+        .toggle.expanded {
+            transform: rotate(90deg);
+        }
+
+        .name {
+            flex: 1;
+        }
+
+        .children {
+            margin-top: 5px;
+        }
+
+        .stats {
+            margin-top: 30px;
+            padding: 20px;
+            background-color: #e9ecef;
+            border-radius: 6px;
+            color: #6c757d;
+        }
+
+        .stats h3 {
+            margin-bottom: 10px;
+            color: #495057;
+        }
+
+        .expand-all-btn {
+            background: #007bff;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 4px;
+            cursor: pointer;
+            margin-bottom: 20px;
+            font-size: 14px;
+        }
+
+        .expand-all-btn:hover {
+            background: #0056b3;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>サイトマップ - www.fukuoka-film.com</h1>
+
+        <button class="expand-all-btn" onclick="toggleAllAccordions()">全て展開/折りたたみ</button>
+
+        <ul class="sitemap">
+<li>
+  <div class="sitemap-item directory">
+    <span class="toggle" onclick="toggleAccordion(this)">▶</span>
+    <span class="name">creator (4)</span>
+  </div>
+  <ul class="children" style="display: none;">
+    <li>
+      <div class="sitemap-item file">
+        <span class="name">2</span>
+      </div>
+    </li>
+    <li>
+      <div class="sitemap-item file">
+        <span class="name">3</span>
+      </div>
+    </li>
+    <li>
+      <div class="sitemap-item file">
+        <span class="name">4</span>
+      </div>
+    </li>
+    <li>
+      <div class="sitemap-item file">
+        <span class="name">5</span>
+      </div>
+    </li>
+  </ul>
+</li>
+<li>
+  <div class="sitemap-item directory">
+    <span class="toggle" onclick="toggleAccordion(this)">▶</span>
+    <span class="name">extra (1)</span>
+  </div>
+  <ul class="children" style="display: none;">
+    <li>
+      <div class="sitemap-item file">
+        <span class="name">entry</span>
+      </div>
+    </li>
+  </ul>
+</li>
+<li>
+  <div class="sitemap-item directory">
+    <span class="toggle" onclick="toggleAccordion(this)">▶</span>
+    <span class="name">film (5)</span>
+  </div>
+  <ul class="children" style="display: none;">
+    <li>
+      <div class="sitemap-item file">
+        <span class="name">2</span>
+      </div>
+    </li>
+    <li>
+      <div class="sitemap-item file">
+        <span class="name">27</span>
+      </div>
+    </li>
+    <li>
+      <div class="sitemap-item file">
+        <span class="name">31</span>
+      </div>
+    </li>
+    <li>
+      <div class="sitemap-item file">
+        <span class="name">43</span>
+      </div>
+    </li>
+    <li>
+      <div class="sitemap-item file">
+        <span class="name">list</span>
+      </div>
+    </li>
+  </ul>
+</li>
+<li>
+  <div class="sitemap-item directory">
+    <span class="toggle" onclick="toggleAccordion(this)">▶</span>
+    <span class="name">help (2)</span>
+  </div>
+  <ul class="children" style="display: none;">
+    <li>
+      <div class="sitemap-item file">
+        <span class="name">contact</span>
+      </div>
+    </li>
+    <li>
+      <div class="sitemap-item file">
+        <span class="name">faq</span>
+      </div>
+    </li>
+  </ul>
+</li>
+<li>
+  <div class="sitemap-item directory">
+    <span class="toggle" onclick="toggleAccordion(this)">▶</span>
+    <span class="name">locate (9)</span>
+  </div>
+  <ul class="children" style="display: none;">
+    <li>
+      <div class="sitemap-item directory">
+        <span class="toggle" onclick="toggleAccordion(this)">▶</span>
+        <span class="name">locate (185)</span>
+      </div>
+      <ul class="children" style="display: none;">
+        <li>
+          <div class="sitemap-item file">
+            <span class="name">101</span>
+          </div>
+        </li>
+        <li>
+          <div class="sitemap-item file">
+            <span class="name">102</span>
+          </div>
+        </li>
+        <li>
+          <div class="sitemap-item file">
+            <span class="name">103</span>
+          </div>
+        </li>
+        <li>
+          <div class="sitemap-item file">
+            <span class="name">104</span>
+          </div>
+        </li>
+        <li>
+          <div class="sitemap-item file">
+            <span class="name">106</span>
+          </div>
+        </li>
+        <li>
+          <div class="sitemap-item file">
+            <span class="name">107</span>
+          </div>
+        </li>
+        <li>
+          <div class="sitemap-item file">
+            <span class="name">108</span>
+          </div>
+        </li>
+        <li>
+          <div class="sitemap-item file">
+            <span class="name">109</span>
+          </div>
+        </li>
+        <li>
+          <div class="sitemap-item file">
+            <span class="name">11</span>
+          </div>
+        </li>
+        <li>
+          <div class="sitemap-item file">
+            <span class="name">110</span>
+          </div>
+        </li>
+        <li>
+          <div class="sitemap-item file">
+            <span class="name">112</span>
+          </div>
+        </li>
+        <li>
+          <div class="sitemap-item file">
+            <span class="name">113</span>
+          </div>
+        </li>
+        <li>
+          <div class="sitemap-item file">
+            <span class="name">114</span>
+          </div>
+        </li>
+        <li>
+          <div class="sitemap-item file">
+            <span class="name">115</span>
+          </div>
+        </li>
+        <li>
+          <div class="sitemap-item file">
+            <span class="name">116</span>
+          </div>
+        </li>
+        <li>
+          <div class="sitemap-item file">
+            <span class="name">117</span>
+          </div>
+        </li>
+        <li>
+          <div class="sitemap-item file">
+            <span class="name">118</span>
+          </div>
+        </li>
+        <li>
+          <div class="sitemap-item file">
+            <span class="name">119</span>
+          </div>
+        </li>
+        <li>
+          <div class="sitemap-item file">
+            <span class="name">12</span>
+          </div>
+        </li>
+        <li>
+          <div class="sitemap-item file">
+            <span class="name">120</span>
+          </div>
+        </li>
+        <li>
+          <div class="sitemap-item file">
+            <span class="name">122</span>
+          </div>
+        </li>
+        <li>
+          <div class="sitemap-item file">
+            <span class="name">123</span>
+          </div>
+        </li>
+        <li>
+          <div class="sitemap-item file">
+            <span class="name">124</span>
+          </div>
+        </li>
+        <li>
+          <div class="sitemap-item file">
+            <span class="name">126</span>
+          </div>
+        </li>
+        <li>
+          <div class="sitemap-item file">
+            <span class="name">127</span>
+          </div>
+        </li>
+        <li>
+          <div class="sitemap-item file">
+            <span class="name">128</span>
+          </div>
+        </li>
+        <li>
+          <div class="sitemap-item file">
+            <span class="name">130</span>
+          </div>
+        </li>
+        <li>
+          <div class="sitemap-item file">
+            <span class="name">131</span>
+          </div>
+        </li>
+        <li>
+          <div class="sitemap-item file">
+            <span class="name">132</span>
+          </div>
+        </li>
+        <li>
+          <div class="sitemap-item file">
+            <span class="name">134</span>
+          </div>
+        </li>
+        <li>
+          <div class="sitemap-item file">
+            <span class="name">14</span>
+          </div>
+        </li>
+        <li>
+          <div class="sitemap-item file">
+            <span class="name">143</span>
+          </div>
+        </li>
+        <li>
+          <div class="sitemap-item file">
+            <span class="name">144</span>
+          </div>
+        </li>
+        <li>
+          <div class="sitemap-item file">
+            <span class="name">145</span>
+          </div>
+        </li>
+        <li>
+          <div class="sitemap-item file">
+            <span class="name">146</span>
+          </div>
+        </li>
+        <li>
+          <div class="sitemap-item file">
+            <span class="name">147</span>
+          </div>
+        </li>
+        <li>
+          <div class="sitemap-item file">
+            <span class="name">148</span>
+          </div>
+        </li>
+        <li>
+          <div class="sitemap-item file">
+            <span class="name">149</span>
+          </div>
+        </li>
+        <li>
+          <div class="sitemap-item file">
+            <span class="name">15</span>
+          </div>
+        </li>
+        <li>
+          <div class="sitemap-item file">
+            <span class="name">152</span>
+          </div>
+        </li>
+        <li>
+          <div class="sitemap-item file">
+            <span class="name">154</span>
+          </div>
+        </li>
+        <li>
+          <div class="sitemap-item file">
+            <span class="name">156</span>
+          </div>
+        </li>
+        <li>
+          <div class="sitemap-item file">
+            <span class="name">159</span>
+          </div>
+        </li>
+        <li>
+          <div class="sitemap-item file">
+            <span class="name">160</span>
+          </div>
+        </li>
+        <li>
+          <div class="sitemap-item file">
+            <span class="name">161</span>
+          </div>
+        </li>
+        <li>
+          <div class="sitemap-item file">
+            <span class="name">162</span>
+          </div>
+        </li>
+        <li>
+          <div class="sitemap-item file">
+            <span class="name">164</span>
+          </div>
+        </li>
+        <li>
+          <div class="sitemap-item file">
+            <span class="name">165</span>
+          </div>
+        </li>
+        <li>
+          <div class="sitemap-item file">
+            <span class="name">166</span>
+          </div>
+        </li>
+        <li>
+          <div class="sitemap-item file">
+            <span class="name">167</span>
+          </div>
+        </li>
+        <li>
+          <div class="sitemap-item file">
+            <span class="name">168</span>
+          </div>
+        </li>
+        <li>
+          <div class="sitemap-item file">
+            <span class="name">169</span>
+          </div>
+        </li>
+        <li>
+          <div class="sitemap-item file">
+            <span class="name">17</span>
+          </div>
+        </li>
+        <li>
+          <div class="sitemap-item file">
+            <span class="name">170</span>
+          </div>
+        </li>
+        <li>
+          <div class="sitemap-item file">
+            <span class="name">174</span>
+          </div>
+        </li>
+        <li>
+          <div class="sitemap-item file">
+            <span class="name">175</span>
+          </div>
+        </li>
+        <li>
+          <div class="sitemap-item file">
+            <span class="name">176</span>
+          </div>
+        </li>
+        <li>
+          <div class="sitemap-item file">
+            <span class="name">177</span>
+          </div>
+        </li>
+        <li>
+          <div class="sitemap-item file">
+            <span class="name">178</span>
+          </div>
+        </li>
+        <li>
+          <div class="sitemap-item file">
+            <span class="name">179</span>
+          </div>
+        </li>
+        <li>
+          <div class="sitemap-item file">
+            <span class="name">180</span>
+          </div>
+        </li>
+        <li>
+          <div class="sitemap-item file">
+            <span class="name">181</span>
+          </div>
+        </li>
+        <li>
+          <div class="sitemap-item file">
+            <span class="name">182</span>
+          </div>
+        </li>
+        <li>
+          <div class="sitemap-item file">
+            <span class="name">185</span>
+          </div>
+        </li>
+        <li>
+          <div class="sitemap-item file">
+            <span class="name">188</span>
+          </div>
+        </li>
+        <li>
+          <div class="sitemap-item file">
+            <span class="name">190</span>
+          </div>
+        </li>
+        <li>
+          <div class="sitemap-item file">
+            <span class="name">191</span>
+          </div>
+        </li>
+        <li>
+          <div class="sitemap-item file">
+            <span class="name">193</span>
+          </div>
+        </li>
+        <li>
+          <div class="sitemap-item file">
+            <span class="name">194</span>
+          </div>
+        </li>
+        <li>
+          <div class="sitemap-item file">
+            <span class="name">196</span>
+          </div>
+        </li>
+        <li>
+          <div class="sitemap-item file">
+            <span class="name">197</span>
+          </div>
+        </li>
+        <li>
+          <div class="sitemap-item file">
+            <span class="name">198</span>
+          </div>
+        </li>
+        <li>
+          <div class="sitemap-item file">
+            <span class="name">20</span>
+          </div>
+        </li>
+        <li>
+          <div class="sitemap-item file">
+            <span class="name">201</span>
+          </div>
+        </li>
+        <li>
+          <div class="sitemap-item file">
+            <span class="name">202</span>
+          </div>
+        </li>
+        <li>
+          <div class="sitemap-item file">
+            <span class="name">203</span>
+          </div>
+        </li>
+        <li>
+          <div class="sitemap-item file">
+            <span class="name">204</span>
+          </div>
+        </li>
+        <li>
+          <div class="sitemap-item file">
+            <span class="name">205</span>
+          </div>
+        </li>
+        <li>
+          <div class="sitemap-item file">
+            <span class="name">206</span>
+          </div>
+        </li>
+        <li>
+          <div class="sitemap-item file">
+            <span class="name">208</span>
+          </div>
+        </li>
+        <li>
+          <div class="sitemap-item file">
+            <span class="name">209</span>
+          </div>
+        </li>
+        <li>
+          <div class="sitemap-item file">
+            <span class="name">21</span>
+          </div>
+        </li>
+        <li>
+          <div class="sitemap-item file">
+            <span class="name">210</span>
+          </div>
+        </li>
+        <li>
+          <div class="sitemap-item file">
+            <span class="name">211</span>
+          </div>
+        </li>
+        <li>
+          <div class="sitemap-item file">
+            <span class="name">212</span>
+          </div>
+        </li>
+        <li>
+          <div class="sitemap-item file">
+            <span class="name">214</span>
+          </div>
+        </li>
+        <li>
+          <div class="sitemap-item file">
+            <span class="name">215</span>
+          </div>
+        </li>
+        <li>
+          <div class="sitemap-item file">
+            <span class="name">216</span>
+          </div>
+        </li>
+        <li>
+          <div class="sitemap-item file">
+            <span class="name">22</span>
+          </div>
+        </li>
+        <li>
+          <div class="sitemap-item file">
+            <span class="name">223</span>
+          </div>
+        </li>
+        <li>
+          <div class="sitemap-item file">
+            <span class="name">224</span>
+          </div>
+        </li>
+        <li>
+          <div class="sitemap-item file">
+            <span class="name">225</span>
+          </div>
+        </li>
+        <li>
+          <div class="sitemap-item file">
+            <span class="name">227</span>
+          </div>
+        </li>
+        <li>
+          <div class="sitemap-item file">
+            <span class="name">228</span>
+          </div>
+        </li>
+        <li>
+          <div class="sitemap-item file">
+            <span class="name">229</span>
+          </div>
+        </li>
+        <li>
+          <div class="sitemap-item file">
+            <span class="name">23</span>
+          </div>
+        </li>
+        <li>
+          <div class="sitemap-item file">
+            <span class="name">230</span>
+          </div>
+        </li>
+        <li>
+          <div class="sitemap-item file">
+            <span class="name">231</span>
+          </div>
+        </li>
+        <li>
+          <div class="sitemap-item file">
+            <span class="name">232</span>
+          </div>
+        </li>
+        <li>
+          <div class="sitemap-item file">
+            <span class="name">233</span>
+          </div>
+        </li>
+        <li>
+          <div class="sitemap-item file">
+            <span class="name">236</span>
+          </div>
+        </li>
+        <li>
+          <div class="sitemap-item file">
+            <span class="name">237</span>
+          </div>
+        </li>
+        <li>
+          <div class="sitemap-item file">
+            <span class="name">239</span>
+          </div>
+        </li>
+        <li>
+          <div class="sitemap-item file">
+            <span class="name">24</span>
+          </div>
+        </li>
+        <li>
+          <div class="sitemap-item file">
+            <span class="name">240</span>
+          </div>
+        </li>
+        <li>
+          <div class="sitemap-item file">
+            <span class="name">241</span>
+          </div>
+        </li>
+        <li>
+          <div class="sitemap-item file">
+            <span class="name">242</span>
+          </div>
+        </li>
+        <li>
+          <div class="sitemap-item file">
+            <span class="name">243</span>
+          </div>
+        </li>
+        <li>
+          <div class="sitemap-item file">
+            <span class="name">244</span>
+          </div>
+        </li>
+        <li>
+          <div class="sitemap-item file">
+            <span class="name">245</span>
+          </div>
+        </li>
+        <li>
+          <div class="sitemap-item file">
+            <span class="name">249</span>
+          </div>
+        </li>
+        <li>
+          <div class="sitemap-item file">
+            <span class="name">25</span>
+          </div>
+        </li>
+        <li>
+          <div class="sitemap-item file">
+            <span class="name">251</span>
+          </div>
+        </li>
+        <li>
+          <div class="sitemap-item file">
+            <span class="name">252</span>
+          </div>
+        </li>
+        <li>
+          <div class="sitemap-item file">
+            <span class="name">253</span>
+          </div>
+        </li>
+        <li>
+          <div class="sitemap-item file">
+            <span class="name">254</span>
+          </div>
+        </li>
+        <li>
+          <div class="sitemap-item file">
+            <span class="name">255</span>
+          </div>
+        </li>
+        <li>
+          <div class="sitemap-item file">
+            <span class="name">257</span>
+          </div>
+        </li>
+        <li>
+          <div class="sitemap-item file">
+            <span class="name">259</span>
+          </div>
+        </li>
+        <li>
+          <div class="sitemap-item file">
+            <span class="name">26</span>
+          </div>
+        </li>
+        <li>
+          <div class="sitemap-item file">
+            <span class="name">260</span>
+          </div>
+        </li>
+        <li>
+          <div class="sitemap-item file">
+            <span class="name">261</span>
+          </div>
+        </li>
+        <li>
+          <div class="sitemap-item file">
+            <span class="name">262</span>
+          </div>
+        </li>
+        <li>
+          <div class="sitemap-item file">
+            <span class="name">263</span>
+          </div>
+        </li>
+        <li>
+          <div class="sitemap-item file">
+            <span class="name">268</span>
+          </div>
+        </li>
+        <li>
+          <div class="sitemap-item file">
+            <span class="name">269</span>
+          </div>
+        </li>
+        <li>
+          <div class="sitemap-item file">
+            <span class="name">27</span>
+          </div>
+        </li>
+        <li>
+          <div class="sitemap-item file">
+            <span class="name">270</span>
+          </div>
+        </li>
+        <li>
+          <div class="sitemap-item file">
+            <span class="name">273</span>
+          </div>
+        </li>
+        <li>
+          <div class="sitemap-item file">
+            <span class="name">274</span>
+          </div>
+        </li>
+        <li>
+          <div class="sitemap-item file">
+            <span class="name">275</span>
+          </div>
+        </li>
+        <li>
+          <div class="sitemap-item file">
+            <span class="name">276</span>
+          </div>
+        </li>
+        <li>
+          <div class="sitemap-item file">
+            <span class="name">277</span>
+          </div>
+        </li>
+        <li>
+          <div class="sitemap-item file">
+            <span class="name">28</span>
+          </div>
+        </li>
+        <li>
+          <div class="sitemap-item file">
+            <span class="name">30</span>
+          </div>
+        </li>
+        <li>
+          <div class="sitemap-item file">
+            <span class="name">32</span>
+          </div>
+        </li>
+        <li>
+          <div class="sitemap-item file">
+            <span class="name">33</span>
+          </div>
+        </li>
+        <li>
+          <div class="sitemap-item file">
+            <span class="name">34</span>
+          </div>
+        </li>
+        <li>
+          <div class="sitemap-item file">
+            <span class="name">35</span>
+          </div>
+        </li>
+        <li>
+          <div class="sitemap-item file">
+            <span class="name">37</span>
+          </div>
+        </li>
+        <li>
+          <div class="sitemap-item file">
+            <span class="name">39</span>
+          </div>
+        </li>
+        <li>
+          <div class="sitemap-item file">
+            <span class="name">41</span>
+          </div>
+        </li>
+        <li>
+          <div class="sitemap-item file">
+            <span class="name">42</span>
+          </div>
+        </li>
+        <li>
+          <div class="sitemap-item file">
+            <span class="name">44</span>
+          </div>
+        </li>
+        <li>
+          <div class="sitemap-item file">
+            <span class="name">45</span>
+          </div>
+        </li>
+        <li>
+          <div class="sitemap-item file">
+            <span class="name">47</span>
+          </div>
+        </li>
+        <li>
+          <div class="sitemap-item file">
+            <span class="name">48</span>
+          </div>
+        </li>
+        <li>
+          <div class="sitemap-item file">
+            <span class="name">52</span>
+          </div>
+        </li>
+        <li>
+          <div class="sitemap-item file">
+            <span class="name">53</span>
+          </div>
+        </li>
+        <li>
+          <div class="sitemap-item file">
+            <span class="name">54</span>
+          </div>
+        </li>
+        <li>
+          <div class="sitemap-item file">
+            <span class="name">55</span>
+          </div>
+        </li>
+        <li>
+          <div class="sitemap-item file">
+            <span class="name">56</span>
+          </div>
+        </li>
+        <li>
+          <div class="sitemap-item file">
+            <span class="name">57</span>
+          </div>
+        </li>
+        <li>
+          <div class="sitemap-item file">
+            <span class="name">58</span>
+          </div>
+        </li>
+        <li>
+          <div class="sitemap-item file">
+            <span class="name">59</span>
+          </div>
+        </li>
+        <li>
+          <div class="sitemap-item file">
+            <span class="name">60</span>
+          </div>
+        </li>
+        <li>
+          <div class="sitemap-item file">
+            <span class="name">61</span>
+          </div>
+        </li>
+        <li>
+          <div class="sitemap-item file">
+            <span class="name">62</span>
+          </div>
+        </li>
+        <li>
+          <div class="sitemap-item file">
+            <span class="name">64</span>
+          </div>
+        </li>
+        <li>
+          <div class="sitemap-item file">
+            <span class="name">65</span>
+          </div>
+        </li>
+        <li>
+          <div class="sitemap-item file">
+            <span class="name">66</span>
+          </div>
+        </li>
+        <li>
+          <div class="sitemap-item file">
+            <span class="name">67</span>
+          </div>
+        </li>
+        <li>
+          <div class="sitemap-item file">
+            <span class="name">68</span>
+          </div>
+        </li>
+        <li>
+          <div class="sitemap-item file">
+            <span class="name">69</span>
+          </div>
+        </li>
+        <li>
+          <div class="sitemap-item file">
+            <span class="name">70</span>
+          </div>
+        </li>
+        <li>
+          <div class="sitemap-item file">
+            <span class="name">72</span>
+          </div>
+        </li>
+        <li>
+          <div class="sitemap-item file">
+            <span class="name">73</span>
+          </div>
+        </li>
+        <li>
+          <div class="sitemap-item file">
+            <span class="name">75</span>
+          </div>
+        </li>
+        <li>
+          <div class="sitemap-item file">
+            <span class="name">77</span>
+          </div>
+        </li>
+        <li>
+          <div class="sitemap-item file">
+            <span class="name">79</span>
+          </div>
+        </li>
+        <li>
+          <div class="sitemap-item file">
+            <span class="name">80</span>
+          </div>
+        </li>
+        <li>
+          <div class="sitemap-item file">
+            <span class="name">81</span>
+          </div>
+        </li>
+        <li>
+          <div class="sitemap-item file">
+            <span class="name">82</span>
+          </div>
+        </li>
+        <li>
+          <div class="sitemap-item file">
+            <span class="name">83</span>
+          </div>
+        </li>
+        <li>
+          <div class="sitemap-item file">
+            <span class="name">84</span>
+          </div>
+        </li>
+        <li>
+          <div class="sitemap-item file">
+            <span class="name">85</span>
+          </div>
+        </li>
+        <li>
+          <div class="sitemap-item file">
+            <span class="name">88</span>
+          </div>
+        </li>
+        <li>
+          <div class="sitemap-item file">
+            <span class="name">89</span>
+          </div>
+        </li>
+        <li>
+          <div class="sitemap-item file">
+            <span class="name">90</span>
+          </div>
+        </li>
+        <li>
+          <div class="sitemap-item file">
+            <span class="name">91</span>
+          </div>
+        </li>
+        <li>
+          <div class="sitemap-item file">
+            <span class="name">92</span>
+          </div>
+        </li>
+        <li>
+          <div class="sitemap-item file">
+            <span class="name">94</span>
+          </div>
+        </li>
+        <li>
+          <div class="sitemap-item file">
+            <span class="name">96</span>
+          </div>
+        </li>
+        <li>
+          <div class="sitemap-item file">
+            <span class="name">97</span>
+          </div>
+        </li>
+        <li>
+          <div class="sitemap-item file">
+            <span class="name">98</span>
+          </div>
+        </li>
+      </ul>
+    </li>
+    <li>
+      <div class="sitemap-item file">
+        <span class="name">197</span>
+      </div>
+    </li>
+    <li>
+      <div class="sitemap-item file">
+        <span class="name">212</span>
+      </div>
+    </li>
+    <li>
+      <div class="sitemap-item file">
+        <span class="name">25</span>
+      </div>
+    </li>
+    <li>
+      <div class="sitemap-item file">
+        <span class="name">276</span>
+      </div>
+    </li>
+    <li>
+      <div class="sitemap-item file">
+        <span class="name">277</span>
+      </div>
+    </li>
+    <li>
+      <div class="sitemap-item file">
+        <span class="name">33</span>
+      </div>
+    </li>
+    <li>
+      <div class="sitemap-item file">
+        <span class="name">45</span>
+      </div>
+    </li>
+    <li>
+      <div class="sitemap-item file">
+        <span class="name">search</span>
+      </div>
+    </li>
+  </ul>
+</li>
+<li>
+  <div class="sitemap-item directory">
+    <span class="toggle" onclick="toggleAccordion(this)">▶</span>
+    <span class="name">news (4)</span>
+  </div>
+  <ul class="children" style="display: none;">
+    <li>
+      <div class="sitemap-item file">
+        <span class="name">136</span>
+      </div>
+    </li>
+    <li>
+      <div class="sitemap-item file">
+        <span class="name">137</span>
+      </div>
+    </li>
+    <li>
+      <div class="sitemap-item file">
+        <span class="name">138</span>
+      </div>
+    </li>
+    <li>
+      <div class="sitemap-item file">
+        <span class="name">list</span>
+      </div>
+    </li>
+  </ul>
+</li>
+<li>
+  <div class="sitemap-item directory">
+    <span class="toggle" onclick="toggleAccordion(this)">▶</span>
+    <span class="name">support (2)</span>
+  </div>
+  <ul class="children" style="display: none;">
+    <li>
+      <div class="sitemap-item file">
+        <span class="name">entry</span>
+      </div>
+    </li>
+    <li>
+      <div class="sitemap-item file">
+        <span class="name">extra</span>
+      </div>
+    </li>
+  </ul>
+</li>
+<li>
+  <div class="sitemap-item directory">
+    <span class="toggle" onclick="toggleAccordion(this)">▶</span>
+    <span class="name">supporter (2)</span>
+  </div>
+  <ul class="children" style="display: none;">
+    <li>
+      <div class="sitemap-item file">
+        <span class="name">entry</span>
+      </div>
+    </li>
+    <li>
+      <div class="sitemap-item file">
+        <span class="name">list</span>
+      </div>
+    </li>
+  </ul>
+</li>
+<li>
+  <div class="sitemap-item file">
+    <span class="name">about</span>
+  </div>
+</li>
+<li>
+  <div class="sitemap-item file">
+    <span class="name">creator</span>
+  </div>
+</li>
+<li>
+  <div class="sitemap-item file">
+    <span class="name">film</span>
+  </div>
+</li>
+<li>
+  <div class="sitemap-item file">
+    <span class="name">index</span>
+  </div>
+</li>
+<li>
+  <div class="sitemap-item file">
+    <span class="name">locate</span>
+  </div>
+</li>
+<li>
+  <div class="sitemap-item file">
+    <span class="name">news</span>
+  </div>
+</li>
+<li>
+  <div class="sitemap-item file">
+    <span class="name">privacy</span>
+  </div>
+</li>
+<li>
+  <div class="sitemap-item file">
+    <span class="name">supporter</span>
+  </div>
+</li>
+        </ul>
+
+        <div class="stats">
+            <h3>統計情報</h3>
+            <p>生成日時: 2025/9/26 16:46:27</p>
+            <p>総ページ数: 221ページ</p>
+            <p>総ディレクトリ数: 9ディレクトリ</p>
+        </div>
+    </div>
+
+    <script>
+        function toggleAccordion(element) {
+            const parent = element.closest('li');
+            const children = parent.querySelector('.children');
+
+            if (children) {
+                const isVisible = children.style.display !== 'none';
+                children.style.display = isVisible ? 'none' : 'block';
+                element.textContent = isVisible ? '▶' : '▼';
+                element.classList.toggle('expanded', !isVisible);
+            }
+        }
+
+        let allExpanded = false;
+
+        function toggleAllAccordions() {
+            const toggles = document.querySelectorAll('.toggle');
+            const children = document.querySelectorAll('.children');
+
+            allExpanded = !allExpanded;
+
+            toggles.forEach(toggle => {
+                toggle.textContent = allExpanded ? '▼' : '▶';
+                toggle.classList.toggle('expanded', allExpanded);
+            });
+
+            children.forEach(child => {
+                child.style.display = allExpanded ? 'block' : 'none';
+            });
+        }
+    </script>
+</body>
+</html>

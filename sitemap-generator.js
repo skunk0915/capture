@@ -46,7 +46,7 @@ class SitemapGenerator {
         });
     }
 
-    generateHtmlItem(item, level = 0) {
+    generateHtmlItem(item, level = 0, basePath = '') {
         const indent = '  '.repeat(level);
 
         if (item.type === 'directory') {
@@ -60,14 +60,16 @@ class SitemapGenerator {
             if (item.children.length > 0) {
                 html += `${indent}  <ul class="children" style="display: none;">\n`;
                 for (const child of item.children) {
-                    html += this.generateHtmlItem(child, level + 2);
+                    const childPath = basePath ? `${basePath}/${item.name}` : item.name;
+                    html += this.generateHtmlItem(child, level + 2, childPath);
                 }
                 html += `${indent}  </ul>\n`;
             }
             html += `${indent}</li>\n`;
             return html;
         } else {
-            return `${indent}<li>\n${indent}  <div class="sitemap-item file">\n${indent}    <span class="name">${item.name}</span>\n${indent}  </div>\n${indent}</li>\n`;
+            const imagePath = basePath ? `${basePath}/${item.name}.png` : `${item.name}.png`;
+            return `${indent}<li>\n${indent}  <div class="sitemap-item file" onclick="showImage('${imagePath}')">\n${indent}    <span class="name">${item.name}</span>\n${indent}  </div>\n${indent}</li>\n`;
         }
     }
 
@@ -142,6 +144,12 @@ class SitemapGenerator {
         .sitemap-item.file {
             color: #495057;
             margin-left: 20px;
+            cursor: pointer;
+        }
+
+        .sitemap-item.file:hover {
+            background-color: #e3f2fd;
+            color: #1976d2;
         }
 
         .toggle {
@@ -203,7 +211,7 @@ class SitemapGenerator {
         <button class="expand-all-btn" onclick="toggleAllAccordions()">全て展開/折りたたみ</button>
 
         <ul class="sitemap">
-${siteStructure.map(item => this.generateHtmlItem(item)).join('')}        </ul>
+${siteStructure.map(item => this.generateHtmlItem(item, 0, '')).join('')}        </ul>
 
         <div class="stats">
             <h3>統計情報</h3>
@@ -242,6 +250,49 @@ ${siteStructure.map(item => this.generateHtmlItem(item)).join('')}        </ul>
             children.forEach(child => {
                 child.style.display = allExpanded ? 'block' : 'none';
             });
+        }
+
+        function showImage(imagePath) {
+            // 画像の存在チェック
+            const img = new Image();
+
+            img.onload = function() {
+                // 画像が存在する場合、新しいウィンドウで表示
+                const newWindow = window.open('', '_blank', 'width=800,height=600,scrollbars=yes,resizable=yes');
+                const htmlContent = '<!DOCTYPE html>' +
+                    '<html lang="ja">' +
+                    '<head>' +
+                    '<meta charset="UTF-8">' +
+                    '<meta name="viewport" content="width=device-width, initial-scale=1.0">' +
+                    '<title>キャプチャ画像 - ' + imagePath + '</title>' +
+                    '<style>' +
+                    'body { margin: 0; padding: 20px; font-family: "Segoe UI", sans-serif; background-color: #f5f5f5; text-align: center; }' +
+                    '.container { max-width: 100%; background: white; border-radius: 8px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); padding: 20px; margin: 0 auto; }' +
+                    'h1 { color: #333; margin-bottom: 20px; font-size: 18px; }' +
+                    'img { max-width: 100%; height: auto; border: 1px solid #ddd; border-radius: 4px; box-shadow: 0 2px 8px rgba(0,0,0,0.1); }' +
+                    '.close-btn { position: fixed; top: 10px; right: 10px; background: #dc3545; color: white; border: none; border-radius: 50%; width: 40px; height: 40px; cursor: pointer; font-size: 20px; z-index: 1000; }' +
+                    '.close-btn:hover { background: #c82333; }' +
+                    '</style>' +
+                    '</head>' +
+                    '<body>' +
+                    '<button class="close-btn" onclick="window.close()" title="閉じる">×</button>' +
+                    '<div class="container">' +
+                    '<h1>キャプチャ画像: ' + imagePath + '</h1>' +
+                    '<img src="' + imagePath + '" alt="キャプチャ画像" />' +
+                    '</div>' +
+                    '</body>' +
+                    '</html>';
+                newWindow.document.write(htmlContent);
+                newWindow.document.close();
+            };
+
+            img.onerror = function() {
+                // 画像が存在しない場合、アラート表示
+                alert('画像ファイルが見つかりません\\n\\nファイル: ' + imagePath + '\\n\\nスクリーンショットが取得されていない可能性があります。');
+            };
+
+            // 画像パスを設定して読み込み開始
+            img.src = imagePath;
         }
     </script>
 </body>

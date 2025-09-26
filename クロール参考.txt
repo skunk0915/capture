@@ -1,0 +1,180 @@
+  JavaScript (script.js:1027-1056)
+
+  - crawl_site_urlsアクションでAPIを呼び出し
+  - レスポンスされたURLリストを画面に表示
+
+  バックエンド API (handler.php:975-1035)
+
+  - crawlSiteUrls($baseUrl)関数でクロール処理を実行
+  - 最大100URLまでの制限付きで巡回
+
+  クロールアルゴリズム
+
+  1. 初期設定 (handler.php:990-994)
+
+  $foundUrls = [];
+  $visitedUrls = [];
+  $urlsToVisit = [$baseUrl];
+  $maxUrls = 100;
+
+  2. 再帰的なクロール処理 (handler.php:995-1025)
+
+  - whileループで未訪問URLを順次処理
+  - fetchWebContent()でHTMLコンテンツを取得
+  - extractLinksFromHtml()でリンクを抽出
+  - ベースURL配下の下層URLのみを対象に制限
+
+  3. HTML解析とリンク抽出 (handler.php:1037-1069)
+
+  - DOMDocumentでHTMLパース
+  - <a>タグのhref属性を取得
+  - 相対URLを絶対URLに変換
+  - ベースURLプレフィックス一致チェック
+
+  4. コンテンツ処理 (ContentProcessor.php:4-31)
+
+  public function fetchWebContent($url) {
+      $ch = curl_init();
+      // cURLオプション設定
+      curl_setopt($ch, CURLOPT_USERAGENT, 'Mozilla/5.0...');
+      curl_setopt($ch, CURLOPT_TIMEOUT, 30);
+      // コンテンツ取得と処理
+  }
+
+
+
+
+      async crawlSiteUrls() {
+        const baseUrl = this.baseUrlInput.value.trim();
+        if (!baseUrl) {
+            this.showErrorMessage('ベースURLを入力してください。');
+            return;
+        }
+
+        this.crawlUrlsBtn.disabled = true;
+        this.crawlProgress.style.display = 'block';
+        this.crawlProgressText.textContent = 'URLを取得中...';
+        this.crawlProgressFill.style.width = '0%';
+
+        try {
+            const response = await fetch('api.php', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                    action: 'crawl_site_urls',
+                    base_url: baseUrl
+                })
+            });
+            const result = await ArticleCreationUtils.handleApiResponse(response);
+            
+            if (result.success) {
+                this.discoveredUrls = result.urls;
+                this.displayUrlList();
+                this.crawlProgressText.textContent = `${result.total_found}件のURLを発見しました`;
+                this.crawlProgressFill.style.width = '100%';
+                this.urlListSection.style.display = 'block';
+                this.analyzeSitesBtn.style.display = 'block';
+            } else {
+                this.showErrorMessage('エラー: ' + result.error);
+            }
+        } catch (error) {
+            console.error('URL取得エラー:', error);
+            this.showErrorMessage('URL取得中にエラーが発生しました。');
+        } finally {
+            this.crawlUrlsBtn.disabled = false;
+            setTimeout(() => {
+                this.crawlProgress.style.display = 'none';
+            }, 2000);
+        }
+    }
+
+
+function crawlSiteUrls($baseUrl) {
+    try {
+        $parsedUrl = parse_url($baseUrl);
+        if (!$parsedUrl || !isset($parsedUrl['host'])) {
+            return ['success' => false, 'error' => 'Invalid URL'];
+        }
+        
+        $domain = $parsedUrl['host'];
+        $scheme = $parsedUrl['scheme'] ?? 'https';
+        $baseDomain = $scheme . '://' . $domain;
+        
+        // ベースURL以下の下層に限定するためのパス設定
+        $basePath = rtrim($parsedUrl['path'] ?? '/', '/');
+        $baseUrlPrefix = $scheme . '://' . $domain . $basePath;
+        
+        $foundUrls = [];
+        $visitedUrls = [];
+        $urlsToVisit = [$baseUrl];
+        $maxUrls = 100; // 最大取得数を制限
+        
+        while (!empty($urlsToVisit) && count($foundUrls) < $maxUrls) {
+            $currentUrl = array_shift($urlsToVisit);
+            
+            if (in_array($currentUrl, $visitedUrls)) {
+                continue;
+            }
+            
+            $visitedUrls[] = $currentUrl;
+            
+            // ページのHTMLを取得
+            $html = fetchWebContent($currentUrl);
+            if (!$html) {
+                error_log("Failed to fetch content from: " . $currentUrl);
+                continue;
+            }
+            
+            // リンクを抽出
+            $links = extractLinksFromHtml($html, $currentUrl, $domain);
+            error_log("Found " . count($links) . " links from: " . $currentUrl);
+            
+            foreach ($links as $link) {
+                if (!in_array($link, $foundUrls) && !in_array($link, $visitedUrls)) {
+                    $foundUrls[] = $link;
+                    
+                    // ベースURL以下の下層のみを巡回対象に追加
+                    if (strpos($link, $baseUrlPrefix) === 0 && count($urlsToVisit) < 50) {
+                        $urlsToVisit[] = $link;
+                    }
+                }
+            }
+        }
+        
+        return [
+            'success' => true,
+            'urls' => array_values(array_unique($foundUrls)),
+            'total_found' => count($foundUrls)
+        ];
+    } catch (Exception $e) {
+        return ['success' => false, 'error' => $e->getMessage()];
+    }
+}
+    public function fetchWebContent($url) {
+        $ch = curl_init();
+        curl_setopt($ch, CURLOPT_URL, $url);
+        curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
+        curl_setopt($ch, CURLOPT_FOLLOWLOCATION, true);
+        curl_setopt($ch, CURLOPT_TIMEOUT, 30);
+        curl_setopt($ch, CURLOPT_USERAGENT, 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36');
+        curl_setopt($ch, CURLOPT_SSL_VERIFYPEER, false);
+        curl_setopt($ch, CURLOPT_SSL_VERIFYHOST, false);
+        
+        $content = curl_exec($ch);
+        $httpCode = curl_getinfo($ch, CURLINFO_HTTP_CODE);
+        $error = curl_error($ch);
+        curl_close($ch);
+        
+        if ($error) {
+            error_log("CURL Error for URL $url: $error");
+            return null;
+        }
+        
+        if ($httpCode === 200 && $content !== false) {
+            $textContent = $this->extractTextFromHtml($content);
+            return $this->sanitizeTextContent($textContent);
+        }
+        
+        error_log("HTTP Error for URL $url: HTTP $httpCode");
+        return null;
+    }

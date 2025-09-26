@@ -1,0 +1,16 @@
+{
+  "name": "web-page-capture",
+  "version": "1.0.0",
+  "description": "Website crawler and screenshot capture tool",
+  "main": "capture.js",
+  "scripts": {
+    "start": "node capture.js"
+  },
+  "dependencies": {
+    "cheerio": "^1.0.0-rc.12",
+    "puppeteer": "^24.22.3"
+  },
+  "engines": {
+    "node": ">=16.0.0"
+  }
+}

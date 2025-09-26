@@ -187,25 +187,58 @@ class FastWebsiteCapturer {
         }
     }
 
-    generateFileName(url) {
+    generateFilePathStructure(url) {
         try {
             const urlObj = new URL(url);
-            let fileName = urlObj.pathname;
+            const domain = urlObj.hostname;
+            let pathname = urlObj.pathname;
 
-            if (fileName === '/' || fileName === '') {
+            // パスの末尾のスラッシュを削除
+            pathname = pathname.replace(/\/+$/, '');
+
+            if (pathname === '' || pathname === '/') {
+                return {
+                    dirPath: domain,
+                    fileName: 'index.png'
+                };
+            }
+
+            const pathParts = pathname.split('/').filter(part => part !== '');
+            let fileName = 'index';
+            let dirPath;
+
+            if (pathParts.length === 0) {
+                dirPath = domain;
                 fileName = 'index';
+            } else if (pathParts.length === 1) {
+                // /news/ の場合
+                dirPath = domain;
+                fileName = pathParts[0];
             } else {
-                fileName = fileName.replace(/^\/+/, '').replace(/\/+$/, '');
-                fileName = fileName.replace(/\//g, '-');
+                // /news/136/ の場合
+                const lastPart = pathParts[pathParts.length - 1];
+
+                // 最後の部分をファイル名とする
+                if (lastPart.includes('.')) {
+                    fileName = path.parse(lastPart).name;
+                } else {
+                    fileName = lastPart;
+                }
+
+                // 最後を除いた部分をディレクトリパスとする
+                const directoryParts = pathParts.slice(0, -1);
+                dirPath = path.join(domain, ...directoryParts);
             }
 
-            if (fileName === '') {
-                fileName = 'index';
-            }
-
-            return fileName + '.png';
+            return {
+                dirPath: dirPath,
+                fileName: fileName + '.png'
+            };
         } catch (error) {
-            return 'unknown.png';
+            return {
+                dirPath: 'unknown',
+                fileName: 'unknown.png'
+            };
         }
     }
 
@@ -245,14 +278,12 @@ class FastWebsiteCapturer {
             // ページが完全に読み込まれるまで少し待機
             await new Promise(resolve => setTimeout(resolve, 2000));
 
-            const urlObj = new URL(url);
-            const domain = urlObj.hostname;
-            const fileName = this.generateFileName(url);
+            const pathStructure = this.generateFilePathStructure(url);
+            const captureDir = path.join(process.cwd(), 'capture', pathStructure.dirPath);
 
-            const captureDir = path.join(process.cwd(), 'capture', domain);
             await this.ensureDirectoryExists(captureDir);
 
-            const filePath = path.join(captureDir, fileName);
+            const filePath = path.join(captureDir, pathStructure.fileName);
 
             await page.screenshot({
                 path: filePath,
